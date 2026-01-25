@@ -6,4 +6,4 @@ mult_of_5 = set(range(5, 1000, 5))
 
 res = reduce(add, mult_of_3 | mult_of_5)
 
-print(res) # 233168
+print(res)  # 233168
