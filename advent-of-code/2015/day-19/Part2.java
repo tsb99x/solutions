@@ -13,9 +13,9 @@ time java Part2.java < input.txt
 207
 
 ________________________________________________________
-Executed in   24.49 secs    fish           external
-   usr time  469.67 secs  625.00 micros  469.67 secs
-   sys time   18.73 secs  341.00 micros   18.73 secs
+Executed in   18.79 secs    fish           external
+   usr time  464.29 secs    0.00 micros  464.29 secs
+   sys time   25.95 secs  857.00 micros   25.95 secs
  */
 
 class Chemistry {
@@ -40,7 +40,7 @@ class Chemistry {
         molecule = line;
     }
 
-    private List<String> simplify(Collection<String> molecules) {
+    private Stream<String> simplify(Collection<String> molecules) {
         return molecules.parallelStream()
                 .unordered()
                 .<String>mapMulti((oldMolecule, next) -> {
@@ -54,22 +54,19 @@ class Chemistry {
                         }
                     }
                 })
-                .distinct()
-                .toList();
+                .distinct();
     }
 
     int convergeToE() {
         var iterations = 0;
         var newMolecules = List.of(molecule);
         while (!newMolecules.contains("e")) {
-            newMolecules = simplify(newMolecules);
-            var minLength = newMolecules.stream()
-                    .mapToInt(String::length)
-                    .min()
-                    .orElseThrow();
-            newMolecules = newMolecules.stream()
-                    .filter(s -> s.length() == minLength)
-                    .toList();
+            var grouped = simplify(newMolecules)
+                    .collect(Collectors.groupingBy(String::length));
+            var minLength = grouped.keySet().stream()
+                    .min(Integer::compare)
+                    .get();
+            newMolecules = grouped.get(minLength);
             iterations++;
         }
         return iterations;

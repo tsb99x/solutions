@@ -35,5 +35,5 @@ For `.py` files:
 
 For `.java` files:
 
-    sudo apt install default-jdk
+    sudo apt install openjdk-25-jdk
     java ./001-hard-guessing-game-reverse.java
