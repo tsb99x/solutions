@@ -3,16 +3,15 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 
-/* FIXME : Wow, this code sucks EXTREMELY!
-But it does give proper results, nontheless...
+/* FIXME : Proper results, but ugly code. Rewrite!
 
-time java Part1.java
-Optional[1309]
+time java -Xmx64m Part2.java
+1309
 
 ________________________________________________________
-Executed in    1.11 secs    fish           external
-   usr time    2.57 secs  458.00 micros    2.57 secs
-   sys time    0.51 secs  215.00 micros    0.51 secs
+Executed in  506.31 millis    fish           external
+   usr time    1.73 secs    425.00 micros    1.73 secs
+   sys time    0.14 secs    213.00 micros    0.14 secs
 */
 
 record Spell(
@@ -82,10 +81,9 @@ class Boss {
     }
 }
 
-Optional<Integer> playerTurn(List<Spell> effects, Player oldPlayer, Boss oldBoss, int manaSpent) {
-    var player = new Player(oldPlayer.health, oldPlayer.mana, 0);
-    var boss = new Boss(oldBoss.health, oldBoss.damage);
+Optional<Integer> lowestManaSpent = Optional.empty();
 
+Optional<Integer> playerTurn(List<Spell> effects, Player player, Boss boss, int manaSpent) {
     player.health -= 1;
 
     if (player.health <= 0) {
@@ -105,8 +103,6 @@ Optional<Integer> playerTurn(List<Spell> effects, Player oldPlayer, Boss oldBoss
     }
 
     // --- //
-
-    var lowestManaSpent = Optional.<Integer>empty();
 
     for (var instant : INSTANTS) {
         if (instant.cost > player.mana) {
@@ -148,10 +144,7 @@ Optional<Integer> playerTurn(List<Spell> effects, Player oldPlayer, Boss oldBoss
     return lowestManaSpent;
 }
 
-Optional<Integer> bossTurn(List<Spell> effects, Player oldPlayer, Boss oldBoss, int manaSpent) {
-    var player = new Player(oldPlayer.health, oldPlayer.mana, 0);
-    var boss = new Boss(oldBoss.health, oldBoss.damage);
-
+Optional<Integer> bossTurn(List<Spell> effects, Player player, Boss boss, int manaSpent) {
     for (var effect : effects) {
         effect.fn.accept(player, boss);
     }
@@ -176,5 +169,5 @@ void main() {
     var player = new Player(50, 500, 0);
     var boss = new Boss(58, 9);
     var minMana = playerTurn(List.of(), player, boss, 0);
-    IO.println(minMana);
+    IO.println(minMana.get());
 }

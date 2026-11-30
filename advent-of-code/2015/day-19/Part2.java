@@ -7,15 +7,16 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /*
-FIXME : This runtime stats are horrendous!
+FIXME : This runtime stats are suboptimal!
+FIXME : RAM usage is egregious!
 
-time java Part2.java < input.txt
+time java -Xmx1024m Part2.java < input.txt
 207
 
 ________________________________________________________
-Executed in   18.79 secs    fish           external
-   usr time  464.29 secs    0.00 micros  464.29 secs
-   sys time   25.95 secs  857.00 micros   25.95 secs
+Executed in   14.18 secs    fish           external
+   usr time  313.15 secs  692.00 micros  313.15 secs
+   sys time   15.52 secs  231.00 micros   15.52 secs
  */
 
 class Chemistry {
@@ -23,7 +24,7 @@ class Chemistry {
     private static final Pattern REPLACEMENT = Pattern.compile(
             "^(\\w+) => (\\w+)$");
 
-    private final Map<Pattern, List<String>> replacements = new HashMap<>();
+    private final Map<String, List<String>> replacements = new HashMap<>();
     private String molecule;
 
     void parseReplacement(String line) {
@@ -31,8 +32,7 @@ class Chemistry {
         if (!matcher.find()) {
             throw new IllegalArgumentException("Failed to parse line '" + line + "'!");
         }
-        var newKey = Pattern.compile(matcher.group(2), Pattern.LITERAL);
-        replacements.computeIfAbsent(newKey, _ -> new ArrayList<>())
+        replacements.computeIfAbsent(matcher.group(2), _ -> new ArrayList<>())
                 .add(matcher.group(1));
     }
 
@@ -40,29 +40,32 @@ class Chemistry {
         molecule = line;
     }
 
-    private Stream<String> simplify(Collection<String> molecules) {
+    private Map<Integer, List<String>> simplify(Collection<String> molecules) {
         return molecules.parallelStream()
                 .unordered()
                 .<String>mapMulti((oldMolecule, next) -> {
                     for (var replacement : replacements.entrySet()) {
-                        var matcher = replacement.getKey().matcher(oldMolecule);
-                        for (var alt : replacement.getValue()) {
-                            var newMolecule = matcher.replaceFirst(alt);
-                            if (!newMolecule.equals(oldMolecule)) {
+                        var key = replacement.getKey();
+                        var idx = oldMolecule.indexOf(key);
+                        if (idx >= 0) {
+                            for (var alt : replacement.getValue()) {
+                                var newMolecule = new StringBuilder(oldMolecule)
+                                        .replace(idx, idx + key.length(), alt)
+                                        .toString();
                                 next.accept(newMolecule);
                             }
                         }
                     }
                 })
-                .distinct();
+                .distinct()
+                .collect(Collectors.groupingBy(String::length));
     }
 
     int convergeToE() {
         var iterations = 0;
         var newMolecules = List.of(molecule);
         while (!newMolecules.contains("e")) {
-            var grouped = simplify(newMolecules)
-                    .collect(Collectors.groupingBy(String::length));
+            var grouped = simplify(newMolecules);
             var minLength = grouped.keySet().stream()
                     .min(Integer::compare)
                     .get();
