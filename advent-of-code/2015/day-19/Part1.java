@@ -6,6 +6,16 @@ import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
+/*
+time java -Xmx64m Part1.java < input.txt
+576
+
+________________________________________________________
+Executed in  377.43 millis    fish           external
+   usr time    1.26 secs    617.00 micros    1.26 secs
+   sys time    0.08 secs    201.00 micros    0.08 secs
+*/
+
 class Chemistry {
 
     private static final Pattern REPLACEMENT = Pattern.compile(
