@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part1.java < input.txt
+373
+
+________________________________________________________
+Executed in  375.77 millis    fish           external
+   usr time    1.26 secs      0.00 micros    1.26 secs
+   sys time    0.10 secs    895.00 micros    0.09 secs
+*/
+
 class AuntsIndex {
 
     private static final Pattern SUE_IDX = Pattern.compile("^Sue (\\d{1,3}): ");

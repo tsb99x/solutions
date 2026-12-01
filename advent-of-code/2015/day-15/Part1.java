@@ -1,4 +1,12 @@
-import java.util.regex.Pattern;
+/*
+time java -Xmx64m Part1.java < input.txt
+21367368
+
+________________________________________________________
+Executed in  396.94 millis    fish           external
+   usr time    1.32 secs      0.00 micros    1.32 secs
+   sys time    0.10 secs    858.00 micros    0.10 secs
+*/
 
 record Ingredient(
         String name,

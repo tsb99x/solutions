@@ -1,5 +1,12 @@
-import java.util.ArrayList;
-import java.util.HashMap;
+/*
+time java -Xmx64m Part1.java < input.txt
+618
+
+________________________________________________________
+Executed in  435.44 millis    fish           external
+   usr time    1.37 secs    572.00 micros    1.37 secs
+   sys time    0.09 secs    199.00 micros    0.09 secs
+*/
 
 // FIXME : Extremely dirty and type-specific algorithm!
 List<List<String>> permutations(Collection<String> elements) {

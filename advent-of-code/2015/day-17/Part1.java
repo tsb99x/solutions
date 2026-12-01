@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part1.java < input.txt
+1638
+
+________________________________________________________
+Executed in  342.04 millis    fish           external
+   usr time    1.10 secs    925.00 micros    1.10 secs
+   sys time    0.09 secs      0.00 micros    0.09 secs
+*/
+
 // FIXME : suboptimal?
 List<List<Integer>> combinations(Collection<Integer> containers, int litersToFill) {
     var result = new ArrayList<List<Integer>>();

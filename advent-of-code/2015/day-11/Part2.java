@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part2.java
+cqkaabcc
+
+________________________________________________________
+Executed in    1.25 secs    fish           external
+   usr time    2.58 secs    0.00 micros    2.58 secs
+   sys time    0.12 secs  778.00 micros    0.12 secs
+*/
+
 String increment(String password) {
     var codepoints = password.codePoints().toArray();
     for (var i = codepoints.length - 1; i >= 0; i--) {

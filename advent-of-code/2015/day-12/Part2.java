@@ -1,4 +1,12 @@
-import java.util.regex.MatchResult;
+/*
+time java -Xmx64m Part2.java < input.txt
+65402
+
+________________________________________________________
+Executed in  334.57 millis    fish           external
+   usr time    1.10 secs    525.00 micros    1.10 secs
+   sys time    0.09 secs    181.00 micros    0.09 secs
+*/
 
 static final Pattern OBJECT = Pattern.compile("\\{[^{]+?}");
 static final Pattern INTEGER = Pattern.compile("(-?\\d{1,9})");

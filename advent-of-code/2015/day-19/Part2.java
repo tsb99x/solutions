@@ -1,11 +1,3 @@
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.regex.Pattern;
-import java.util.stream.Stream;
-
 /*
 FIXME : This runtime stats are suboptimal!
 FIXME : RAM usage is egregious!
@@ -14,9 +6,9 @@ time java -Xmx1024m Part2.java < input.txt
 207
 
 ________________________________________________________
-Executed in   14.18 secs    fish           external
-   usr time  313.15 secs  692.00 micros  313.15 secs
-   sys time   15.52 secs  231.00 micros   15.52 secs
+Executed in   14.46 secs    fish           external
+   usr time  318.98 secs    0.00 millis  318.98 secs
+   sys time   15.68 secs    1.70 millis   15.67 secs
  */
 
 class Chemistry {

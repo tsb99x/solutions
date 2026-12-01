@@ -1,4 +1,13 @@
-import java.util.ArrayList;
+/* FIXME : Bad RAM usage!
+
+time java -Xmx2048m Part2.java
+6989950
+
+________________________________________________________
+Executed in    1.61 secs    fish           external
+   usr time   12.38 secs  623.00 micros   12.38 secs
+   sys time    3.45 secs  207.00 micros    3.45 secs
+*/
 
 void group(List<List<String>> acc, String x) {
     if (!acc.isEmpty()) {

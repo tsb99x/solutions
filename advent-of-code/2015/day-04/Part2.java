@@ -1,5 +1,12 @@
-import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
+/*
+time java -Xmx64m Part2.java
+3938038
+
+________________________________________________________
+Executed in  807.33 millis    fish           external
+   usr time    1.67 secs      0.00 micros    1.67 secs
+   sys time    0.10 secs    819.00 micros    0.10 secs
+*/
 
 void main() throws NoSuchAlgorithmException {
     var md5 = MessageDigest.getInstance("MD5");

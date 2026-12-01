@@ -1,4 +1,12 @@
-import java.util.stream.LongStream;
+/*
+time java -Xmx64m Part1.java < input.txt
+19980801
+
+________________________________________________________
+Executed in  368.83 millis    fish           external
+   usr time    1.09 secs      0.00 micros    1.09 secs
+   sys time    0.06 secs    941.00 micros    0.06 secs
+*/
 
 int idxFor(int row, int col) {
     var batchN = row + col - 1;

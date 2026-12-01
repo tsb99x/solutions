@@ -1,6 +1,12 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.regex.Pattern;
+/*
+time java -Xmx64m Part2.java < input.txt
+909
+
+________________________________________________________
+Executed in  415.12 millis    fish           external
+   usr time    1.45 secs      0.00 micros    1.45 secs
+   sys time    0.09 secs    822.00 micros    0.09 secs
+*/
 
 record Destination(
         String location,

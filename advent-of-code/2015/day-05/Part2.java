@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part2.java < input.txt
+53
+
+________________________________________________________
+Executed in  364.36 millis    fish           external
+   usr time    1.25 secs    510.00 micros    1.25 secs
+   sys time    0.07 secs    239.00 micros    0.07 secs
+*/
+
 boolean isNice(String s) {
     var span = 2;
     var hasRepeatingSubsequence = s.codePoints()

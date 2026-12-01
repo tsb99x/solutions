@@ -1,5 +1,12 @@
-import java.util.function.IntUnaryOperator;
-import java.util.regex.Pattern;
+/*
+time java -Xmx64m Part1.java < input.txt
+307
+
+________________________________________________________
+Executed in  366.46 millis    fish           external
+   usr time    1.22 secs      0.00 micros    1.22 secs
+   sys time    0.08 secs    952.00 micros    0.08 secs
+*/
 
 class Computer {
 

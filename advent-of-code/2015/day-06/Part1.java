@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part1.java < input.txt
+400410
+
+________________________________________________________
+Executed in  440.11 millis    fish           external
+   usr time    1.32 secs    536.00 micros    1.32 secs
+   sys time    0.07 secs    249.00 micros    0.07 secs
+*/
+
 class Lights {
 
     private static final Pattern PATTERN = Pattern.compile(
