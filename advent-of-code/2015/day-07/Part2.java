@@ -1,6 +1,12 @@
-import java.util.HashMap;
-import java.util.function.IntSupplier;
-import java.util.regex.Pattern;
+/*
+time java -Xmx64m Part2.java < input.txt
+2797
+
+________________________________________________________
+Executed in  383.79 millis    fish           external
+   usr time    1.25 secs    543.00 micros    1.25 secs
+   sys time    0.10 secs    239.00 micros    0.10 secs
+*/
 
 class Circuit {
 

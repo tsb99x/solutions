@@ -1,4 +1,12 @@
-import java.util.regex.Pattern;
+/*
+time java -Xmx64m Part1.java < input.txt
+1586300
+
+________________________________________________________
+Executed in  344.69 millis    fish           external
+   usr time    1.14 secs    555.00 micros    1.14 secs
+   sys time    0.07 secs    203.00 micros    0.07 secs
+*/
 
 class Box {
 

@@ -1,13 +1,11 @@
-import java.util.ArrayList;
-
 /*
 time java -Xmx64m Part1.java < input.txt
 11846773891
 
 ________________________________________________________
-Executed in    4.15 secs    fish           external
-   usr time    5.21 secs  470.00 micros    5.21 secs
-   sys time    0.10 secs  177.00 micros    0.10 secs
+Executed in    4.21 secs    fish           external
+   usr time    5.29 secs    0.00 millis    5.29 secs
+   sys time    0.13 secs    1.09 millis    0.13 secs
 */
 
 boolean increment(List<Integer> list, int boundMin, int boundMax) {

@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part2.java < input.txt
+2639
+
+________________________________________________________
+Executed in  346.19 millis    fish           external
+   usr time    1.15 secs      0.00 micros    1.15 secs
+   sys time    0.08 secs    752.00 micros    0.08 secs
+*/
+
 record House(
         int x,
         int y) {

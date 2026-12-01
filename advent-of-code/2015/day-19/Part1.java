@@ -1,19 +1,11 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.regex.MatchResult;
-import java.util.regex.Pattern;
-import java.util.stream.Stream;
-
 /*
 time java -Xmx64m Part1.java < input.txt
 576
 
 ________________________________________________________
-Executed in  377.43 millis    fish           external
-   usr time    1.26 secs    617.00 micros    1.26 secs
-   sys time    0.08 secs    201.00 micros    0.08 secs
+Executed in  369.86 millis    fish           external
+   usr time    1.21 secs    926.00 micros    1.21 secs
+   sys time    0.06 secs      0.00 micros    0.06 secs
 */
 
 class Chemistry {

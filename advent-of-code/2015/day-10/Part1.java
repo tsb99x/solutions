@@ -1,4 +1,12 @@
-import java.util.ArrayList;
+/*
+time java -Xmx64m Part1.java
+492982
+
+________________________________________________________
+Executed in  505.15 millis    fish           external
+   usr time    1.55 secs    837.00 micros    1.55 secs
+   sys time    0.10 secs      0.00 micros    0.10 secs
+*/
 
 void group(List<List<String>> acc, String x) {
     if (!acc.isEmpty()) {

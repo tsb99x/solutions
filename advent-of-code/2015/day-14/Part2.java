@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part2.java < input.txt
+1084
+
+________________________________________________________
+Executed in  375.68 millis    fish           external
+   usr time    1.27 secs    634.00 micros    1.26 secs
+   sys time    0.12 secs    238.00 micros    0.12 secs
+*/
+
 class Reindeer {
 
     private enum State {

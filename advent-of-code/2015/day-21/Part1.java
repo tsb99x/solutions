@@ -1,3 +1,13 @@
+/*
+time java -Xmx64m Part1.java
+91
+
+________________________________________________________
+Executed in  396.92 millis    fish           external
+   usr time    1.35 secs      0.00 micros    1.35 secs
+   sys time    0.11 secs    937.00 micros    0.11 secs
+*/
+
 // FIXME : Quick implementation. Works, but looks ugly. Rewrite later!
 
 record Item(

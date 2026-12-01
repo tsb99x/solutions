@@ -1,17 +1,12 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.function.BiConsumer;
-
 /* FIXME : Proper results, but ugly code. Rewrite!
 
 time java -Xmx64m Part2.java
 1309
 
 ________________________________________________________
-Executed in  506.31 millis    fish           external
-   usr time    1.73 secs    425.00 micros    1.73 secs
-   sys time    0.14 secs    213.00 micros    0.14 secs
+Executed in  527.65 millis    fish           external
+   usr time    1.71 secs    670.00 micros    1.71 secs
+   sys time    0.16 secs    323.00 micros    0.16 secs
 */
 
 record Spell(

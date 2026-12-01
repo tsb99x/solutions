@@ -1,4 +1,12 @@
-import java.util.stream.Stream;
+/*
+time java -Xmx64m Part1.java < input.txt
+1061
+
+________________________________________________________
+Executed in  364.50 millis    fish           external
+   usr time    1.23 secs    659.00 micros    1.23 secs
+   sys time    0.07 secs    277.00 micros    0.07 secs
+*/
 
 class Grid {
 
