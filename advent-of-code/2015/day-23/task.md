@@ -19,12 +19,10 @@ The program exits when it tries to run an instruction beyond the ones defined.
 
 For example, this program sets `a` to `2`, because the `jio` instruction causes it to skip the `tpl` instruction:
 
-```
-inc a
-jio a, +2
-tpl a
-inc a
-```
+    inc a
+    jio a, +2
+    tpl a
+    inc a
 
 What is *the value in register `b`* when the program in your puzzle input is finished executing?
 
@@ -37,5 +35,7 @@ The unknown benefactor is *very* thankful for releasi-- er, helping little Jane 
 Your puzzle answer was `160`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
 
 If you still want to see it, you can [get your puzzle input](input.txt).

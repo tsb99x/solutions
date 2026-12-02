@@ -14,17 +14,15 @@ There are infinitely many Elves, numbered starting with `1`. Each Elf delivers p
 
 So, the first nine houses on the street end up like this:
 
-```
-House 1 got 10 presents.
-House 2 got 30 presents.
-House 3 got 40 presents.
-House 4 got 70 presents.
-House 5 got 60 presents.
-House 6 got 120 presents.
-House 7 got 80 presents.
-House 8 got 150 presents.
-House 9 got 130 presents.
-```
+    House 1 got 10 presents.
+    House 2 got 30 presents.
+    House 3 got 40 presents.
+    House 4 got 70 presents.
+    House 5 got 60 presents.
+    House 6 got 120 presents.
+    House 7 got 80 presents.
+    House 8 got 150 presents.
+    House 9 got 130 presents.
 
 The first house gets `10` presents: it is visited only by Elf `1`, which delivers `1 * 10 = 10` presents. The fourth house gets `70` presents, because it is visited by Elves `1`, `2`, and `4`, for a total of `10 + 20 + 40 = 70` presents.
 
@@ -41,5 +39,7 @@ With these changes, what is the new *lowest house number* of the house to get at
 Your puzzle answer was `884520`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
 
 Your puzzle input was *`36000000`*.

@@ -16,10 +16,8 @@ You can only measure ingredients in whole-teaspoon amounts accurately, and you h
 
 For instance, suppose you have these two ingredients:
 
-```
-Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8
-Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3
-```
+    Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8
+    Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3
 
 Then, choosing to use `44` teaspoons of butterscotch and `56` teaspoons of cinnamon (because the amounts of each ingredient must add up to `100`) would result in a cookie with the following properties:
 
@@ -45,5 +43,7 @@ Given the ingredients in your kitchen and their properties, what is the *total s
 Your puzzle answer was `1766400`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
 
 If you still want to see it, you can [get your puzzle input](input.txt).

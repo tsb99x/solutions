@@ -12,29 +12,27 @@ Your damage score and armor score both start at zero. They can be increased by b
 
 Here is what the item shop is selling:
 
-```
-Weapons:    Cost  Damage  Armor
-Dagger        8     4       0
-Shortsword   10     5       0
-Warhammer    25     6       0
-Longsword    40     7       0
-Greataxe     74     8       0
+    Weapons:    Cost  Damage  Armor
+    Dagger        8     4       0
+    Shortsword   10     5       0
+    Warhammer    25     6       0
+    Longsword    40     7       0
+    Greataxe     74     8       0
 
-Armor:      Cost  Damage  Armor
-Leather      13     0       1
-Chainmail    31     0       2
-Splintmail   53     0       3
-Bandedmail   75     0       4
-Platemail   102     0       5
+    Armor:      Cost  Damage  Armor
+    Leather      13     0       1
+    Chainmail    31     0       2
+    Splintmail   53     0       3
+    Bandedmail   75     0       4
+    Platemail   102     0       5
 
-Rings:      Cost  Damage  Armor
-Damage +1    25     1       0
-Damage +2    50     2       0
-Damage +3   100     3       0
-Defense +1   20     0       1
-Defense +2   40     0       2
-Defense +3   80     0       3
-```
+    Rings:      Cost  Damage  Armor
+    Damage +1    25     1       0
+    Damage +2    50     2       0
+    Damage +3   100     3       0
+    Defense +1   20     0       1
+    Defense +2   40     0       2
+    Defense +3   80     0       3
 
 You must buy exactly one weapon; no dual-wielding. Armor is optional, but you can't use more than one. You can buy 0-2 rings (at most one for each hand). You must use any items you buy. The shop only has one of each item, so you can't buy, for example, two rings of Damage +3.
 
@@ -63,5 +61,7 @@ What is the *most* amount of gold you can spend and still *lose* the fight?
 Your puzzle answer was `158`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
 
 If you still want to see it, you can [get your puzzle input](input.txt).

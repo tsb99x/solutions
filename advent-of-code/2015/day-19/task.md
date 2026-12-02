@@ -12,11 +12,9 @@ However, the machine has to be calibrated before it can be used. Calibration inv
 
 For example, imagine a simpler machine that supports only the following replacements:
 
-```
-H => HO
-H => OH
-O => HH
-```
+    H => HO
+    H => OH
+    O => HH
 
 Given the replacements above and starting with HOH, the following molecules could be generated:
 
@@ -42,13 +40,11 @@ Molecule fabrication always begins with just a single electron, `e`, and applyin
 
 For example, suppose you have the following replacements:
 
-```
-e => H
-e => O
-H => HO
-H => OH
-O => HH
-```
+    e => H
+    e => O
+    H => HO
+    H => OH
+    O => HH
 
 If you'd like to make `HOH`, you start with `e`, and then make the following replacements:
 
@@ -59,3 +55,11 @@ If you'd like to make `HOH`, you start with `e`, and then make the following rep
 So, you could make `HOH` after *`3` steps*. Santa's favorite molecule, `HOHOHO`, can be made in *`6` steps*.
 
 How long will it take to make the medicine? Given the available *replacements* and the *medicine molecule* in your puzzle input, what is the *fewest number of steps* to go from `e` to the medicine molecule?
+
+Your puzzle answer was `207`.
+
+Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
+
+If you still want to see it, you can [get your puzzle input](input.txt).

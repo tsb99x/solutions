@@ -44,4 +44,6 @@ Your puzzle answer was `53`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
 
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
+
 If you still want to see it, you can [get your puzzle input](input.txt).

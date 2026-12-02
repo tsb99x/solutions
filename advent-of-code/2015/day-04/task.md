@@ -21,4 +21,6 @@ Your puzzle answer was `3938038`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
 
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
+
 Your puzzle input was *`ckczppom`*.

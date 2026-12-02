@@ -8,22 +8,18 @@ This year, however, he has some new locations to visit; his elves have provided 
 
 For example, given the following distances:
 
-```
-London to Dublin = 464
-London to Belfast = 518
-Dublin to Belfast = 141
-```
+    London to Dublin = 464
+    London to Belfast = 518
+    Dublin to Belfast = 141
 
 The possible routes are therefore:
 
-```
-Dublin -> London -> Belfast = 982
-London -> Dublin -> Belfast = 605
-London -> Belfast -> Dublin = 659
-Dublin -> Belfast -> London = 659
-Belfast -> Dublin -> London = 605
-Belfast -> London -> Dublin = 982
-```
+    Dublin -> London -> Belfast = 982
+    London -> Dublin -> Belfast = 605
+    London -> Belfast -> Dublin = 659
+    Dublin -> Belfast -> London = 659
+    Belfast -> Dublin -> London = 605
+    Belfast -> London -> Dublin = 982
 
 The shortest of these is `London -> Dublin -> Belfast = 605`, and so the answer is `605` in this example.
 
@@ -44,5 +40,7 @@ What is the distance of the longest route?
 Your puzzle answer was `909`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
 
 If you still want to see it, you can [get your puzzle input](input.txt).

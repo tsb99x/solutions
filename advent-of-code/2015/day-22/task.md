@@ -2,7 +2,7 @@ Original URL of the puzzle: https://adventofcode.com/2015/day/22
 
 # --- Day 22: Wizard Simulator 20XX ---
 
-Little Henry Case decides that defeating bosses with [swords and stuff](../day-21/task.md) is boring. Now he's playing the game with a wizard. Of course, he gets stuck on another boss and needs your help again.
+Little Henry Case decides that defeating bosses with [swords and stuff](https://adventofcode.com/2015/day/21) is boring. Now he's playing the game with a wizard. Of course, he gets stuck on another boss and needs your help again.
 
 In this version, combat still proceeds with the player and the boss taking alternating turns. The player still goes first. Now, however, you don't get any equipment; instead, you must choose one of your spells to cast. The first character at or below `0` hit points loses.
 
@@ -20,98 +20,94 @@ On each of your turns, you must select one of your spells to cast. If you cannot
 
 For example, suppose the player has `10` hit points and `250` mana, and that the boss has `13` hit points and `8` damage:
 
-```
--- Player turn --
-- Player has 10 hit points, 0 armor, 250 mana
-- Boss has 13 hit points
-Player casts Poison.
+    -- Player turn --
+    - Player has 10 hit points, 0 armor, 250 mana
+    - Boss has 13 hit points
+    Player casts Poison.
 
--- Boss turn --
-- Player has 10 hit points, 0 armor, 77 mana
-- Boss has 13 hit points
-Poison deals 3 damage; its timer is now 5.
-Boss attacks for 8 damage.
+    -- Boss turn --
+    - Player has 10 hit points, 0 armor, 77 mana
+    - Boss has 13 hit points
+    Poison deals 3 damage; its timer is now 5.
+    Boss attacks for 8 damage.
 
--- Player turn --
-- Player has 2 hit points, 0 armor, 77 mana
-- Boss has 10 hit points
-Poison deals 3 damage; its timer is now 4.
-Player casts Magic Missile, dealing 4 damage.
+    -- Player turn --
+    - Player has 2 hit points, 0 armor, 77 mana
+    - Boss has 10 hit points
+    Poison deals 3 damage; its timer is now 4.
+    Player casts Magic Missile, dealing 4 damage.
 
--- Boss turn --
-- Player has 2 hit points, 0 armor, 24 mana
-- Boss has 3 hit points
-Poison deals 3 damage. This kills the boss, and the player wins.
-```
+    -- Boss turn --
+    - Player has 2 hit points, 0 armor, 24 mana
+    - Boss has 3 hit points
+    Poison deals 3 damage. This kills the boss, and the player wins.
 
 Now, suppose the same initial conditions, except that the boss has `14` hit points instead:
 
-```
--- Player turn --
-- Player has 10 hit points, 0 armor, 250 mana
-- Boss has 14 hit points
-Player casts Recharge.
+    -- Player turn --
+    - Player has 10 hit points, 0 armor, 250 mana
+    - Boss has 14 hit points
+    Player casts Recharge.
 
--- Boss turn --
-- Player has 10 hit points, 0 armor, 21 mana
-- Boss has 14 hit points
-Recharge provides 101 mana; its timer is now 4.
-Boss attacks for 8 damage!
+    -- Boss turn --
+    - Player has 10 hit points, 0 armor, 21 mana
+    - Boss has 14 hit points
+    Recharge provides 101 mana; its timer is now 4.
+    Boss attacks for 8 damage!
 
--- Player turn --
-- Player has 2 hit points, 0 armor, 122 mana
-- Boss has 14 hit points
-Recharge provides 101 mana; its timer is now 3.
-Player casts Shield, increasing armor by 7.
+    -- Player turn --
+    - Player has 2 hit points, 0 armor, 122 mana
+    - Boss has 14 hit points
+    Recharge provides 101 mana; its timer is now 3.
+    Player casts Shield, increasing armor by 7.
 
--- Boss turn --
-- Player has 2 hit points, 7 armor, 110 mana
-- Boss has 14 hit points
-Shield's timer is now 5.
-Recharge provides 101 mana; its timer is now 2.
-Boss attacks for 8 - 7 = 1 damage!
+    -- Boss turn --
+    - Player has 2 hit points, 7 armor, 110 mana
+    - Boss has 14 hit points
+    Shield's timer is now 5.
+    Recharge provides 101 mana; its timer is now 2.
+    Boss attacks for 8 - 7 = 1 damage!
 
--- Player turn --
-- Player has 1 hit point, 7 armor, 211 mana
-- Boss has 14 hit points
-Shield's timer is now 4.
-Recharge provides 101 mana; its timer is now 1.
-Player casts Drain, dealing 2 damage, and healing 2 hit points.
+    -- Player turn --
+    - Player has 1 hit point, 7 armor, 211 mana
+    - Boss has 14 hit points
+    Shield's timer is now 4.
+    Recharge provides 101 mana; its timer is now 1.
+    Player casts Drain, dealing 2 damage, and healing 2 hit points.
 
--- Boss turn --
-- Player has 3 hit points, 7 armor, 239 mana
-- Boss has 12 hit points
-Shield's timer is now 3.
-Recharge provides 101 mana; its timer is now 0.
-Recharge wears off.
-Boss attacks for 8 - 7 = 1 damage!
+    -- Boss turn --
+    - Player has 3 hit points, 7 armor, 239 mana
+    - Boss has 12 hit points
+    Shield's timer is now 3.
+    Recharge provides 101 mana; its timer is now 0.
+    Recharge wears off.
+    Boss attacks for 8 - 7 = 1 damage!
 
--- Player turn --
-- Player has 2 hit points, 7 armor, 340 mana
-- Boss has 12 hit points
-Shield's timer is now 2.
-Player casts Poison.
+    -- Player turn --
+    - Player has 2 hit points, 7 armor, 340 mana
+    - Boss has 12 hit points
+    Shield's timer is now 2.
+    Player casts Poison.
 
--- Boss turn --
-- Player has 2 hit points, 7 armor, 167 mana
-- Boss has 12 hit points
-Shield's timer is now 1.
-Poison deals 3 damage; its timer is now 5.
-Boss attacks for 8 - 7 = 1 damage!
+    -- Boss turn --
+    - Player has 2 hit points, 7 armor, 167 mana
+    - Boss has 12 hit points
+    Shield's timer is now 1.
+    Poison deals 3 damage; its timer is now 5.
+    Boss attacks for 8 - 7 = 1 damage!
 
--- Player turn --
-- Player has 1 hit point, 7 armor, 167 mana
-- Boss has 9 hit points
-Shield's timer is now 0.
-Shield wears off, decreasing armor by 7.
-Poison deals 3 damage; its timer is now 4.
-Player casts Magic Missile, dealing 4 damage.
+    -- Player turn --
+    - Player has 1 hit point, 7 armor, 167 mana
+    - Boss has 9 hit points
+    Shield's timer is now 0.
+    Shield wears off, decreasing armor by 7.
+    Poison deals 3 damage; its timer is now 4.
+    Player casts Magic Missile, dealing 4 damage.
 
--- Boss turn --
-- Player has 1 hit point, 0 armor, 114 mana
-- Boss has 2 hit points
-Poison deals 3 damage. This kills the boss, and the player wins.
-```
+    -- Boss turn --
+    - Player has 1 hit point, 0 armor, 114 mana
+    - Boss has 2 hit points
+    Poison deals 3 damage. This kills the boss, and the player wins.
 
 You start with *50 hit points* and *500 mana points*. The boss's actual stats are in your puzzle input. What is the *least amount of mana* you can spend and still win the fight? (Do not include mana recharge effects as "spending" negative mana.)
 
@@ -128,5 +124,7 @@ With the same starting stats for you and the boss, what is the *least amount of 
 Your puzzle answer was `1309`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
 
 If you still want to see it, you can [get your puzzle input](input.txt).

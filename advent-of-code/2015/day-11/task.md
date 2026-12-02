@@ -34,4 +34,6 @@ Your puzzle answer was `cqkaabcc`.
 
 Both parts of this puzzle are complete! They provide two gold stars: **
 
+At this point, all that is left is for you to [admire your Advent calendar](https://adventofcode.com/2015).
+
 Your puzzle input was *`cqjxjnds`*.
