@@ -1,168 +1,153 @@
-/* FIXME : Proper results, but ugly code. Rewrite!
+/* FIXME : Proper results, but suboptimal code. Rewrite!
 
 time java -Xmx64m Part2.java
 1309
 
 ________________________________________________________
-Executed in  527.65 millis    fish           external
-   usr time    1.71 secs    670.00 micros    1.71 secs
-   sys time    0.16 secs    323.00 micros    0.16 secs
+Executed in  500.38 millis    fish           external
+   usr time    1.70 secs    714.00 micros    1.70 secs
+   sys time    0.12 secs      0.00 micros    0.12 secs
 */
 
 record Spell(
         String name,
         int cost,
         int timer,
-        BiConsumer<Player, Boss> fn) {
+        Consumer<State> fn) {
+
+    Spell tick() {
+        return new Spell(name, cost, timer - 1, fn);
+    }
 }
 
 final Spell[] INSTANTS = {
-        new Spell("Magic Missile", 53, 0, this::applyMagicMissile),
-        new Spell("Drain", 73, 0, this::applyDrain) };
+        new Spell("Magic Missile", 53, 0, state -> {
+            state.bossHealth -= 4;
+        }),
+        new Spell("Drain", 73, 0, state -> {
+            state.bossHealth -= 2;
+            state.playerHealth += 2;
+        }) };
 
 final Spell[] ENCHANTMENTS = {
-        new Spell("Shield", 113, 6, this::applyShield),
-        new Spell("Poison", 173, 6, this::applyPoison),
-        new Spell("Recharge", 229, 5, this::applyRecharge) };
+        new Spell("Shield", 113, 6, state -> {
+            state.playerArmor += 7;
+        }),
+        new Spell("Poison", 173, 6, state -> {
+            state.bossHealth -= 3;
+        }),
+        new Spell("Recharge", 229, 5, state -> {
+            state.playerMana += 101;
+        }) };
 
-void applyMagicMissile(Player player, Boss boss) {
-    boss.health -= 4;
-}
+class State {
 
-void applyDrain(Player player, Boss boss) {
-    boss.health -= 2;
-    player.health += 2;
-}
-
-void applyShield(Player player, Boss boss) {
-    player.armor += 7;
-}
-
-void applyPoison(Player player, Boss boss) {
-    boss.health -= 3;
-}
-
-void applyRecharge(Player player, Boss boss) {
-    player.mana += 101;
-}
-
-class Player {
-    int health;
-    int mana;
-    int armor;
-
-    Player(int health, int mana, int armor) {
-        this.health = health;
-        this.mana = mana;
-        this.armor = armor;
+    enum TurnOf {
+        PLAYER, BOSS
     }
 
-    void printStats() {
-        IO.println("- Player has %d hit points, %d armor, %d mana".formatted(health, armor, mana));
+    TurnOf currently = State.TurnOf.PLAYER;
+
+    int playerHealth;
+    int playerMana;
+    int playerArmor = 0;
+
+    int bossHealth;
+    int bossDamage;
+
+    State(int playerHealth, int playerMana, int bossHealth, int bossDamage) {
+        this.playerHealth = playerHealth;
+        this.playerMana = playerMana;
+
+        this.bossHealth = bossHealth;
+        this.bossDamage = bossDamage;
     }
+
+    State(State other, int manaLoss) {
+        currently = (other.currently == TurnOf.PLAYER) ? TurnOf.BOSS : TurnOf.PLAYER;
+
+        playerHealth = other.playerHealth;
+        playerMana = other.playerMana - manaLoss;
+        playerArmor = 0;
+
+        bossHealth = other.bossHealth;
+        bossDamage = other.bossDamage;
+    }
+
 }
 
-class Boss {
-    int health;
-    final int damage;
+Integer lowestManaSpent = null;
 
-    Boss(int health, int damage) {
-        this.health = health;
-        this.damage = damage;
+Integer turn(List<Spell> effects, State state, int manaSpent) {
+    if (state.currently == State.TurnOf.PLAYER) {
+        state.playerHealth -= 1;
     }
 
-    void printStats() {
-        IO.println("- Boss has %d hit points".formatted(health));
-    }
-}
-
-Optional<Integer> lowestManaSpent = Optional.empty();
-
-Optional<Integer> playerTurn(List<Spell> effects, Player player, Boss boss, int manaSpent) {
-    player.health -= 1;
-
-    if (player.health <= 0) {
-        return Optional.empty();
+    if (state.playerHealth <= 0) {
+        return null;
     }
 
     for (var effect : effects) {
-        effect.fn.accept(player, boss);
+        effect.fn.accept(state);
     }
     effects = effects.stream()
-            .map(x -> new Spell(x.name, x.cost, x.timer - 1, x.fn))
+            .map(Spell::tick)
             .filter(x -> x.timer > 0)
             .toList();
 
-    if (boss.health <= 0) {
-        return Optional.of(manaSpent);
+    if (state.bossHealth <= 0) {
+        return manaSpent;
+    }
+
+    // --- //
+
+    if (state.currently == State.TurnOf.BOSS) {
+        var bossAttack = Math.max(1, state.bossDamage - state.playerArmor);
+        state.playerHealth -= bossAttack;
+        state.currently = State.TurnOf.PLAYER;
+        return turn(effects, state, manaSpent);
     }
 
     // --- //
 
     for (var instant : INSTANTS) {
-        if (instant.cost > player.mana) {
+        if (instant.cost > state.playerMana) {
             continue;
         }
-        if (lowestManaSpent.isPresent() && manaSpent + instant.cost >= lowestManaSpent.get()) {
+        if (lowestManaSpent != null && manaSpent + instant.cost >= lowestManaSpent) {
             return lowestManaSpent;
         }
-        var newPlayer = new Player(player.health, player.mana, 0);
-        var newBoss = new Boss(boss.health, boss.damage);
-        newPlayer.mana -= instant.cost;
-        instant.fn.accept(newPlayer, newBoss);
-        var res = bossTurn(effects, newPlayer, newBoss, manaSpent + instant.cost);
-        if (res.isPresent()) {
-            lowestManaSpent = lowestManaSpent.map(x -> (int) Math.min(x, res.get())).or(() -> res);
+        var newState = new State(state, instant.cost);
+        instant.fn.accept(newState);
+        var res = turn(effects, newState, manaSpent + instant.cost);
+        if (res != null) {
+            lowestManaSpent = (lowestManaSpent != null) ? Math.min(lowestManaSpent, res) : res;
         }
     }
 
     for (var enchantment : ENCHANTMENTS) {
         var sameEffectActive = effects.stream()
                 .anyMatch(x -> x.name.equals(enchantment.name));
-        if (enchantment.cost > player.mana || sameEffectActive) {
+        if (enchantment.cost > state.playerMana || sameEffectActive) {
             continue;
         }
-        if (lowestManaSpent.isPresent() && manaSpent + enchantment.cost >= lowestManaSpent.get()) {
+        if (lowestManaSpent != null && manaSpent + enchantment.cost >= lowestManaSpent) {
             return lowestManaSpent;
         }
-        var newPlayer = new Player(player.health, player.mana, 0);
-        var newBoss = new Boss(boss.health, boss.damage);
-        newPlayer.mana -= enchantment.cost;
+        var newState = new State(state, enchantment.cost);
         var newEffects = new ArrayList<>(effects);
         newEffects.add(enchantment);
-        var res = bossTurn(newEffects, newPlayer, newBoss, manaSpent + enchantment.cost);
-        if (res.isPresent()) {
-            lowestManaSpent = lowestManaSpent.map(x -> (int) Math.min(x, res.get())).or(() -> res);
+        var res = turn(newEffects, newState, manaSpent + enchantment.cost);
+        if (res != null) {
+            lowestManaSpent = (lowestManaSpent != null) ? Math.min(lowestManaSpent, res) : res;
         }
     }
 
     return lowestManaSpent;
 }
 
-Optional<Integer> bossTurn(List<Spell> effects, Player player, Boss boss, int manaSpent) {
-    for (var effect : effects) {
-        effect.fn.accept(player, boss);
-    }
-    effects = effects.stream()
-            .map(x -> new Spell(x.name, x.cost, x.timer - 1, x.fn))
-            .filter(x -> x.timer > 0)
-            .toList();
-
-    if (boss.health <= 0) {
-        return Optional.of(manaSpent);
-    }
-
-    // --- //
-
-    var bossAttack = Math.max(1, boss.damage - player.armor);
-    player.health -= bossAttack;
-
-    return playerTurn(effects, player, boss, manaSpent);
-}
-
 void main() {
-    var player = new Player(50, 500, 0);
-    var boss = new Boss(58, 9);
-    var minMana = playerTurn(List.of(), player, boss, 0);
-    IO.println(minMana.get());
+    var state = new State(50, 500, 58, 9);
+    var minMana = turn(List.of(), state, 0);
+    IO.println(minMana);
 }
