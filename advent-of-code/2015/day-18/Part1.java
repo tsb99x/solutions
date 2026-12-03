@@ -3,19 +3,22 @@ time java -Xmx64m Part1.java < input.txt
 1061
 
 ________________________________________________________
-Executed in  364.50 millis    fish           external
-   usr time    1.23 secs    659.00 micros    1.23 secs
-   sys time    0.07 secs    277.00 micros    0.07 secs
+Executed in  357.23 millis    fish           external
+   usr time    1.12 secs      0.00 micros    1.12 secs
+   sys time    0.07 secs    713.00 micros    0.07 secs
 */
 
+// FIXME : Works only for square grids!
 class Grid {
 
-    private int[][] curr = new int[102][102];
-    private int[][] next = new int[102][102];
+    int[][] curr;
+    int[][] next;
 
-    void parse(String[] lines) {
-        for (var y = 0; y < lines.length; y++) {
-            var line = lines[y];
+    Grid(List<String> lines) {
+        curr = new int[lines.size() + 2][lines.size() + 2];
+        next = new int[lines.size() + 2][lines.size() + 2];
+        for (var y = 0; y < lines.size(); y++) {
+            var line = lines.get(y);
             for (var x = 0; x < line.length(); x++) {
                 curr[y + 1][x + 1] = switch (line.codePointAt(x)) {
                     case '#' -> 1;
@@ -53,8 +56,8 @@ class Grid {
 
     int lightsOn() {
         var counter = 0;
-        for (var y = 1; y < 101; y++) {
-            for (var x = 1; x < 101; x++) {
+        for (var y = 1; y < curr.length - 1; y++) {
+            for (var x = 1; x < curr.length - 1; x++) {
                 counter += curr[y][x];
             }
         }
@@ -64,11 +67,10 @@ class Grid {
 }
 
 void main() {
-    var grid = new Grid();
     var input = Stream.generate(IO::readln)
             .takeWhile(Objects::nonNull)
-            .toArray(String[]::new);
-    grid.parse(input);
+            .toList();
+    var grid = new Grid(input);
     for (var i = 0; i < 100; i++) {
         grid.iterate();
     }

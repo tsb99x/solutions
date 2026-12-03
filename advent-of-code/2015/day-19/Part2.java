@@ -1,14 +1,13 @@
 /*
-FIXME : This runtime stats are suboptimal!
-FIXME : RAM usage is egregious!
+FIXME : This runtime and RAM stats are suboptimal!
 
-time java -Xmx1024m Part2.java < input.txt
+time java -Xmx256m Part2.java < input.txt
 207
 
 ________________________________________________________
-Executed in   14.46 secs    fish           external
-   usr time  318.98 secs    0.00 millis  318.98 secs
-   sys time   15.68 secs    1.70 millis   15.67 secs
+Executed in   35.28 secs    fish           external
+   usr time   88.10 secs  659.00 micros   88.10 secs
+   sys time    0.63 secs  136.00 micros    0.63 secs
  */
 
 class Chemistry {
@@ -32,36 +31,37 @@ class Chemistry {
         molecule = line;
     }
 
-    private Map<Integer, List<String>> simplify(Collection<String> molecules) {
-        return molecules.parallelStream()
-                .unordered()
-                .<String>mapMulti((oldMolecule, next) -> {
-                    for (var replacement : replacements.entrySet()) {
-                        var key = replacement.getKey();
-                        var idx = oldMolecule.indexOf(key);
-                        if (idx >= 0) {
-                            for (var alt : replacement.getValue()) {
-                                var newMolecule = new StringBuilder(oldMolecule)
-                                        .replace(idx, idx + key.length(), alt)
-                                        .toString();
-                                next.accept(newMolecule);
-                            }
+    private Set<String> simplify(Collection<String> molecules) {
+        var minLength = Integer.MAX_VALUE;
+        var result = new HashSet<String>();
+        for (var oldMolecule : molecules) {
+            for (var replacement : replacements.entrySet()) {
+                var key = replacement.getKey();
+                var idx = oldMolecule.indexOf(key);
+                if (idx >= 0) {
+                    for (var alt : replacement.getValue()) {
+                        var newMolecule = new StringBuilder(oldMolecule)
+                                .replace(idx, idx + key.length(), alt)
+                                .toString();
+                        if (newMolecule.length() < minLength) {
+                            minLength = newMolecule.length();
+                            result.clear();
+                        }
+                        if (newMolecule.length() == minLength) {
+                            result.add(newMolecule);
                         }
                     }
-                })
-                .distinct()
-                .collect(Collectors.groupingBy(String::length));
+                }
+            }
+        }
+        return result;
     }
 
     int convergeToE() {
         var iterations = 0;
-        var newMolecules = List.of(molecule);
+        var newMolecules = Set.of(molecule);
         while (!newMolecules.contains("e")) {
-            var grouped = simplify(newMolecules);
-            var minLength = grouped.keySet().stream()
-                    .min(Integer::compare)
-                    .get();
-            newMolecules = grouped.get(minLength);
+            newMolecules = simplify(newMolecules);
             iterations++;
         }
         return iterations;

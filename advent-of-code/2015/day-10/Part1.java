@@ -3,37 +3,33 @@ time java -Xmx64m Part1.java
 492982
 
 ________________________________________________________
-Executed in  505.15 millis    fish           external
-   usr time    1.55 secs    837.00 micros    1.55 secs
-   sys time    0.10 secs      0.00 micros    0.10 secs
+Executed in  341.58 millis    fish           external
+   usr time    1.05 secs      0.00 micros    1.05 secs
+   sys time    0.06 secs    585.00 micros    0.06 secs
 */
 
-void group(List<List<String>> acc, String x) {
-    if (!acc.isEmpty()) {
-        var last = acc.getLast();
-        if (last.getLast().equals(x)) {
-            last.add(x);
-            return;
-        }
-    }
-    var seq = new ArrayList<String>();
-    seq.add(x);
-    acc.add(seq);
+void appendCounterAndCharacter(StringBuilder sb, int counter, int codepoint) {
+    var character = Character.toString(codepoint);
+    sb.append(counter).append(character);
 }
 
 String lookAndSay(String source) {
-    return source.codePoints()
-            .mapToObj(Character::toString)
-            .collect(
-                    ArrayList<List<String>>::new,
-                    this::group,
-                    List::addAll)
-            .stream()
-            .collect(
-                    StringBuilder::new,
-                    (acc, l) -> acc.append(l.size()).append(l.getFirst()),
-                    StringBuilder::append)
-            .toString();
+    var result = new StringBuilder();
+    var codepoints = source.codePoints().toArray();
+    var prev = codepoints[0];
+    var counter = 1;
+    for (var i = 1; i < codepoints.length; i++) {
+        var next = codepoints[i];
+        if (next != prev) {
+            appendCounterAndCharacter(result, counter, prev);
+            prev = next;
+            counter = 1;
+        } else {
+            counter++;
+        }
+    }
+    appendCounterAndCharacter(result, counter, prev);
+    return result.toString();
 }
 
 void main() {
