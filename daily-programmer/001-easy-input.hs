@@ -1,6 +1,5 @@
+import System.IO (hFlush, stdout)
 import Text.Printf
-
-import Utils
 
 main :: IO ()
 main = getInput >>= output
@@ -15,3 +14,6 @@ formMsg :: String -> String -> String -> String
 formMsg = printf "your name is %s, \
                  \you are %s years old, \
                  \and your username is %s\n"
+
+input :: String -> IO String
+input s = putStr s >> hFlush stdout >> getLine
