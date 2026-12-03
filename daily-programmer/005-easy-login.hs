@@ -1,6 +1,6 @@
 {-# LANGUAGE DeriveGeneric, DeriveAnyClass #-}
 
-import Utils (input)
+import System.IO (hFlush, stdout)
 import Text.Read (readMaybe)
 import Control.DeepSeq (NFData, deepseq)
 import GHC.Generics (Generic)
@@ -31,3 +31,6 @@ readCred :: String -> Credential
 readCred s = case readMaybe s of
     Just x -> x
     Nothing -> error "passwords file is malformed"
+
+input :: String -> IO String
+input s = putStr s >> hFlush stdout >> getLine
