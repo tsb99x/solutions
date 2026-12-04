@@ -26,9 +26,9 @@ void main() {
             .takeWhile(Objects::nonNull)
             .map(Rotation::new)
             .toList();
-    int position = 50;
-    int clicksAfterMoves = 0;
-    int clicksWithinMoves = 0;
+    var position = 50;
+    var clicksAfterMoves = 0;
+    var clicksWithinMoves = 0;
     for (var move : moves) {
         for (var i = 0; i < move.steps; i++) {
             position += move.direction;

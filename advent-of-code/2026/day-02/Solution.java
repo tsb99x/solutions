@@ -11,7 +11,7 @@ Executed in  341.14 millis    fish           external
 
 int distanceTraveled(List<Integer> instructions) {
     var waypoints = Stream.generate(() -> "roygbv")
-            .flatMapToInt(String::chars)
+            .flatMapToInt(String::codePoints)
             .skip(1)
             .iterator();
     var distance = 0;
