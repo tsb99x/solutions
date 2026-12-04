@@ -10,10 +10,10 @@ Executed in  438.63 millis    fish           external
 
 class Lights {
 
-    private static final Pattern PATTERN = Pattern.compile(
+    static final Pattern PATTERN = Pattern.compile(
             "^(turn on|toggle|turn off) (\\d{1,3}),(\\d{1,3}) through (\\d{1,3}),(\\d{1,3})$");
 
-    private final int[][] grid = new int[1000][1000];
+    final int[][] grid = new int[1000][1000];
 
     void apply(String cmd) {
         var matcher = PATTERN.matcher(cmd);

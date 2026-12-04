@@ -10,13 +10,11 @@ Executed in  369.86 millis    fish           external
 
 class Chemistry {
 
-    private static final Pattern REPLACEMENT = Pattern.compile(
-            "^(\\w+) => (\\w+)$");
-    private static final Pattern PARTS = Pattern.compile(
-            "([A-Z][a-z]*)");
+    static final Pattern REPLACEMENT = Pattern.compile("^(\\w+) => (\\w+)$");
+    static final Pattern PARTS = Pattern.compile("([A-Z][a-z]*)");
 
-    private final Map<String, List<String>> replacements = new HashMap<>();
-    private String[] molecule;
+    final Map<String, List<String>> replacements = new HashMap<>();
+    String[] molecule;
 
     void parseReplacement(String line) {
         var matcher = REPLACEMENT.matcher(line);

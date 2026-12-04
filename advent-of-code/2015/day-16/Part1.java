@@ -10,10 +10,10 @@ Executed in  375.77 millis    fish           external
 
 class AuntsIndex {
 
-    private static final Pattern SUE_IDX = Pattern.compile("^Sue (\\d{1,3}): ");
-    private static final Pattern SUE_COM = Pattern.compile("(\\w+): (\\d{1,3})");
+    static final Pattern SUE_IDX = Pattern.compile("^Sue (\\d{1,3}): ");
+    static final Pattern SUE_COM = Pattern.compile("(\\w+): (\\d{1,3})");
 
-    private final Map<Integer, Map<String, Integer>> aunts = new HashMap<>();
+    final Map<Integer, Map<String, Integer>> aunts = new HashMap<>();
 
     void parse(String line) {
         var matcher = SUE_IDX.matcher(line);
@@ -29,7 +29,7 @@ class AuntsIndex {
         aunts.put(index, params);
     }
 
-    private boolean check(Map<String, Integer> params, String name, int value) {
+    boolean check(Map<String, Integer> params, String name, int value) {
         var param = params.get(name);
         return param == null || param == value;
     }

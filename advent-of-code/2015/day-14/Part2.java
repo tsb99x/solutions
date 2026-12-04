@@ -10,23 +10,23 @@ Executed in  375.68 millis    fish           external
 
 class Reindeer {
 
-    private enum State {
+    enum State {
         FLYING,
         RESTING
     }
 
-    private static final Pattern PATTERN = Pattern.compile(
+    static final Pattern PATTERN = Pattern.compile(
             "^(\\w+) can fly (\\d{1,3}) km/s for (\\w{1,3}) seconds, but then must rest for (\\w{1,3}) seconds.$");
 
-    private final String name;
-    private final int kmPerSecond;
-    private final int maxSecondsFlying;
-    private final int maxSecondsResting;
+    final String name;
+    final int kmPerSecond;
+    final int maxSecondsFlying;
+    final int maxSecondsResting;
 
-    private State state = State.FLYING;
-    private int distanceTraveled = 0;
-    private int secondsToNextState;
-    private int points = 0;
+    State state = State.FLYING;
+    int distanceTraveled = 0;
+    int secondsToNextState;
+    int points = 0;
 
     int getDistanceTraveled() {
         return distanceTraveled;

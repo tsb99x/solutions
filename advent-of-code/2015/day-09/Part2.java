@@ -15,9 +15,9 @@ record Destination(
 
 class Graph {
 
-    private static final Pattern PATTERN = Pattern.compile("^(\\w+) to (\\w+) = (\\d{1,3})$");
+    static final Pattern PATTERN = Pattern.compile("^(\\w+) to (\\w+) = (\\d{1,3})$");
 
-    private final Map<String, List<Destination>> flights = new HashMap<>();
+    final Map<String, List<Destination>> flights = new HashMap<>();
 
     void addEntry(String from, Destination destination) {
         flights.computeIfAbsent(from, _ -> new ArrayList<>())
@@ -44,7 +44,7 @@ class Graph {
                 .orElseThrow();
     }
 
-    private int findLongestPath(List<String> visited, String current, int travelDistance) {
+    int findLongestPath(List<String> visited, String current, int travelDistance) {
         var currentPath = new ArrayList<>(visited);
         currentPath.add(current);
         return flights.get(current)

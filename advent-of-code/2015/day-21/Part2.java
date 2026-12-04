@@ -47,10 +47,10 @@ class Shop {
 
 class Fighter {
 
-    private int health;
-    private final int damage;
-    private final int armor;
-    private final List<Item> equipment;
+    int health;
+    final int damage;
+    final int armor;
+    final List<Item> equipment;
 
     Fighter(int health, int damage, int armor, List<Item> equipment) {
         this.health = health;
@@ -90,7 +90,7 @@ class Fighter {
 
 class Battle {
 
-    private final List<Fighter> fighters;
+    final List<Fighter> fighters;
 
     Battle(Fighter a, Fighter b) {
         fighters = Arrays.asList(a, b);

@@ -10,12 +10,12 @@ Executed in  344.69 millis    fish           external
 
 class Box {
 
-    private static final Pattern PATTERN = Pattern.compile(
+    static final Pattern PATTERN = Pattern.compile(
             "^(\\d{1,3})x(\\d{1,3})x(\\d{1,3})$");
 
-    private final int l;
-    private final int w;
-    private final int h;
+    final int l;
+    final int w;
+    final int h;
 
     Box(String line) {
         var matcher = PATTERN.matcher(line);

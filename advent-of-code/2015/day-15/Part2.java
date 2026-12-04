@@ -16,7 +16,7 @@ record Ingredient(
         int texture,
         int calories) {
 
-    private static final Pattern PATTERN = Pattern.compile(
+    static final Pattern PATTERN = Pattern.compile(
             "^(\\w+): capacity (-?\\d{1,3}), durability (-?\\d{1,3}), flavor (-?\\d{1,3}), texture (-?\\d{1,3}), calories (-?\\d{1,3})$");
 
     static Ingredient parse(String line) {
