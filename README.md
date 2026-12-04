@@ -1,6 +1,6 @@
 # Programming Challenges
 
-This is a repository with solutions to common programming problems. Each solution exists in its own file. A problem, which needs to be solved is described in the topmost comment. This includes a link to the original exercise page.
+This is a repository with solutions to common programming problems. Each solution exists in its own file. A puzzle, which needs to be solved, is described in the README file or the topmost comment. This includes a link to the original exercise page.
 
 ## What are the Rules?
 
@@ -12,6 +12,11 @@ This is a repository with solutions to common programming problems. Each solutio
 ## How to launch a solution?
 
 To launch a solution:
+
+For `.java` files:
+
+    sudo apt install openjdk-25-jdk
+    java ./001-hard-guessing-game-reverse.java
 
 For `.hs` files:
 
@@ -32,8 +37,3 @@ For `.py` files:
 
     sudo apt install python3
     python3 001-easy-input.py
-
-For `.java` files:
-
-    sudo apt install openjdk-25-jdk
-    java ./001-hard-guessing-game-reverse.java
