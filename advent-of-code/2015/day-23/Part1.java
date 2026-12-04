@@ -10,17 +10,17 @@ Executed in  366.46 millis    fish           external
 
 class Computer {
 
-    private static final Pattern UNARY = Pattern.compile(
+    static final Pattern UNARY = Pattern.compile(
             "^(hlf|tpl|inc) ([ab])$");
-    private static final Pattern JMP = Pattern.compile(
+    static final Pattern JMP = Pattern.compile(
             "^(jmp) ([-+]?\\d{1,3})$");
-    private static final Pattern BINARY = Pattern.compile(
+    static final Pattern BINARY = Pattern.compile(
             "^(jie|jio) ([ab]), ([-+]?\\d{1,3})$");
 
-    private final List<String> instructions = new ArrayList<>();
-    private int ip = 0;
-    private int a = 0;
-    private int b = 0;
+    final List<String> instructions = new ArrayList<>();
+    int ip = 0;
+    int a = 0;
+    int b = 0;
 
     void storeInstruction(String line) {
         instructions.add(line);

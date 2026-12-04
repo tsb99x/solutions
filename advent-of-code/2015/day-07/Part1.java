@@ -10,11 +10,11 @@ Executed in  364.45 millis    fish           external
 
 class Circuit {
 
-    private static final Pattern input = Pattern.compile("^(\\w+) -> (\\w+)$");
-    private static final Pattern not = Pattern.compile("^NOT (\\w+) -> (\\w+)$");
-    private static final Pattern binary = Pattern.compile("^(\\w+) (\\w+) (\\w+) -> (\\w+)$");
+    static final Pattern input = Pattern.compile("^(\\w+) -> (\\w+)$");
+    static final Pattern not = Pattern.compile("^NOT (\\w+) -> (\\w+)$");
+    static final Pattern binary = Pattern.compile("^(\\w+) (\\w+) (\\w+) -> (\\w+)$");
 
-    private final Map<String, IntSupplier> wires = new HashMap<>();
+    final Map<String, IntSupplier> wires = new HashMap<>();
 
     int resolve(String dep) {
         if (dep.codePoints().allMatch(Character::isDigit)) {

@@ -12,11 +12,10 @@ Executed in   35.28 secs    fish           external
 
 class Chemistry {
 
-    private static final Pattern REPLACEMENT = Pattern.compile(
-            "^(\\w+) => (\\w+)$");
+    static final Pattern REPLACEMENT = Pattern.compile("^(\\w+) => (\\w+)$");
 
-    private final Map<String, List<String>> replacements = new HashMap<>();
-    private String molecule;
+    final Map<String, List<String>> replacements = new HashMap<>();
+    String molecule;
 
     void parseReplacement(String line) {
         var matcher = REPLACEMENT.matcher(line);
@@ -31,7 +30,7 @@ class Chemistry {
         molecule = line;
     }
 
-    private Set<String> simplify(Collection<String> molecules) {
+    Set<String> simplify(Collection<String> molecules) {
         var minLength = Integer.MAX_VALUE;
         var result = new HashSet<String>();
         for (var oldMolecule : molecules) {

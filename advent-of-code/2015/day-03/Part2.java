@@ -15,8 +15,8 @@ record House(
 
 class Santa {
 
-    private int x = 0;
-    private int y = 0;
+    int x = 0;
+    int y = 0;
 
     House move(int ch) {
         switch (ch) {

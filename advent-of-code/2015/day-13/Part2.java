@@ -27,10 +27,10 @@ List<List<String>> permutations(Collection<String> elements) {
 
 class DinnerTable {
 
-    private static final Pattern PATTERN = Pattern
-            .compile("^(\\w+) would (gain|lose) (\\d{1,3}) happiness units by sitting next to (\\w+).$");
+    static final Pattern PATTERN = Pattern.compile(
+            "^(\\w+) would (gain|lose) (\\d{1,3}) happiness units by sitting next to (\\w+).$");
 
-    private final Map<String, Map<String, Integer>> guests = new HashMap<>();
+    final Map<String, Map<String, Integer>> guests = new HashMap<>();
 
     void parse(String line) {
         var matcher = PATTERN.matcher(line);
