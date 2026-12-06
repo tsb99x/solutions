@@ -1,12 +1,12 @@
 /*
-time java -Xmx64m Solution2.java < input.txt
+time java -Xmx64m Solution.java < input.txt
 17893
 45651060
 
 ________________________________________________________
-Executed in  420.23 millis    fish           external
-   usr time    1.48 secs    365.00 micros    1.48 secs
-   sys time    0.10 secs    199.00 micros    0.10 secs
+Executed in  428.50 millis    fish           external
+   usr time    1.55 secs    632.00 micros    1.55 secs
+   sys time    0.10 secs      0.00 micros    0.10 secs
 */
 
 final Pattern DIGIT = Pattern.compile("^\\[(\\d)\\]$");
@@ -54,48 +54,46 @@ int applyOp(int num, String op) {
     throw new IllegalArgumentException("Failed to parse op '" + op + "'!");
 }
 
-int pressNButtonsAndGetSum(String[] ops) {
-    var visited = new HashSet<Integer>();
-    var queue = new ArrayDeque<Integer>();
-    queue.push(0);
-    while (!queue.isEmpty()) {
-        var el = queue.pop();
-        for (var op : ops) {
-            var num = applyOp(el, op);
-            if (num < 10000 && !visited.contains(num)) {
-                visited.add(num);
-                queue.push(num);
-            }
-        }
-    }
-    return visited.stream()
-            .mapToInt(x -> x)
-            .sum();
+record Result(
+        int sumByDepth,
+        int sumByValue) {
 }
 
-// FIXME : This can be merged into NButtons variant!
-int press3ButtonsAndGetSum(String[] ops) {
-    var eops = new ArrayList<String>();
-    Collections.addAll(eops, ops);
-    var visited = new HashSet<Integer>();
-    eops.add("");
-    for (var i : eops) {
-        for (var j : eops) {
-            for (var k : eops) {
-                var r1 = applyOp(0, i);
-                var r2 = applyOp(r1, j);
-                var r3 = applyOp(r2, k);
-                visited.add(r3);
+record Step(
+        int num,
+        int depth) {
+}
+
+Result pressButtonsAndGetSums(String[] ops, int maxDepth, int maxValue) {
+    var byDepth = new HashSet<Integer>();
+    var byValue = new HashSet<Integer>();
+    var queue = new ArrayDeque<Step>();
+    queue.push(new Step(0, 0));
+    while (!queue.isEmpty()) {
+        var curr = queue.pop();
+        if (curr.depth <= maxDepth) {
+            byDepth.add(curr.num);
+        } else {
+            if (byValue.contains(curr.num)) {
+                continue;
+            }
+        }
+        byValue.add(curr.num);
+        for (var op : ops) {
+            var next = applyOp(curr.num, op);
+            if (next < maxValue) {
+                queue.push(new Step(next, curr.depth + 1));
             }
         }
     }
-    return visited.stream()
-            .mapToInt(x -> x)
-            .sum();
+    var sumByValue = byValue.stream().mapToInt(x -> x).sum();
+    var sumByDepth = byDepth.stream().mapToInt(x -> x).sum();
+    return new Result(sumByDepth, sumByValue);
 }
 
 void main() {
     var ops = IO.readln().split(" ");
-    IO.println(press3ButtonsAndGetSum(ops));
-    IO.println(pressNButtonsAndGetSum(ops));
+    var res = pressButtonsAndGetSums(ops, 3, 10000);
+    IO.println(res.sumByDepth);
+    IO.println(res.sumByValue);
 }
