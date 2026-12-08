@@ -1,4 +1,4 @@
 /.vscode
-/**/bin
-/**/tmp
 *.class
+/advent-of-code/**/input.txt
+/advent-of-code/**/day*/README.md
