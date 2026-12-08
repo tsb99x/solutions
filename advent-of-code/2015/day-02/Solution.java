@@ -1,11 +1,12 @@
 /*
-time java -Xmx64m Part2.java < input.txt
+time java -Xmx64m Solution.java < input.txt
+1586300
 3737498
 
 ________________________________________________________
-Executed in  355.15 millis    fish           external
-   usr time    1.13 secs    756.00 micros    1.13 secs
-   sys time    0.11 secs      0.00 micros    0.11 secs
+Executed in  365.62 millis    fish           external
+   usr time    1.21 secs      0.00 micros    1.21 secs
+   sys time    0.09 secs    772.00 micros    0.09 secs
 */
 
 class Box {
@@ -27,7 +28,16 @@ class Box {
         h = Integer.parseInt(matcher.group(3));
     }
 
-    int calcLength() {
+    int calcWrapping() {
+        var slack = IntStream.of(l, w, h)
+                .sorted()
+                .limit(2)
+                .reduce(1, (a, b) -> a * b);
+        var wrapping = 2 * l * w + 2 * w * h + 2 * h * l;
+        return wrapping + slack;
+    }
+
+    int calcRibbon() {
         var smallestSides = IntStream.of(l, w, h)
                 .sorted()
                 .limit(2);
@@ -39,10 +49,16 @@ class Box {
 }
 
 void main() {
-    var totalLength = Stream.generate(IO::readln)
+    var boxes = Stream.generate(IO::readln)
             .takeWhile(Objects::nonNull)
             .map(Box::new)
-            .mapToInt(Box::calcLength)
+            .toList();
+    var totalWrapping = boxes.stream()
+            .mapToInt(Box::calcWrapping)
             .sum();
-    IO.println(totalLength);
+    IO.println(totalWrapping);
+    var totalRibbon = boxes.stream()
+            .mapToInt(Box::calcRibbon)
+            .sum();
+    IO.println(totalRibbon);
 }

@@ -1,3 +1,14 @@
+{-
+time runhaskell solution.hs < input.txt
+2565
+2639
+
+________________________________________________________
+Executed in  263.81 millis    fish           external
+   usr time  244.85 millis  541.00 micros  244.31 millis
+   sys time   19.96 millis  170.00 micros   19.79 millis
+-}
+
 module Main where
 
 import Data.List (nub)
@@ -10,6 +21,8 @@ main :: IO ()
 main = do
   input <- getLine
   let movements = movement <$> input
+  let houses = process movements
+  print . length $ nub houses
   let santaHouses = process $ everyOther movements
   let roboHouses = process . everyOther $ drop 1 movements
   print . length $ nub (santaHouses ++ roboHouses)

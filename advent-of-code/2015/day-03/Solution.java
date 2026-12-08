@@ -1,11 +1,12 @@
 /*
-time java -Xmx64m Part2.java < input.txt
+time java -Xmx64m Solution.java < input.txt
+2565
 2639
 
 ________________________________________________________
-Executed in  346.19 millis    fish           external
-   usr time    1.15 secs      0.00 micros    1.15 secs
-   sys time    0.08 secs    752.00 micros    0.08 secs
+Executed in  369.81 millis    fish           external
+   usr time    1.24 secs    368.00 micros    1.24 secs
+   sys time    0.08 secs    213.00 micros    0.08 secs
 */
 
 record House(
@@ -32,12 +33,9 @@ class Santa {
 
 }
 
-void main() {
-    var santa = new Santa();
-    var robo = new Santa();
-    var selection = Arrays.asList(santa, robo);
-    var houses = IO.readln()
-            .codePoints()
+long uniqueHouses(List<Santa> santas, String instructions) {
+    var selection = santas;
+    return instructions.codePoints()
             .mapToObj(ch -> {
                 var house = selection.get(0).move(ch);
                 Collections.rotate(selection, 1);
@@ -45,5 +43,12 @@ void main() {
             })
             .distinct()
             .count();
-    IO.println(houses);
+}
+
+void main() {
+    var instructions = IO.readln();
+    var partOneTeam = Arrays.asList(new Santa());
+    IO.println(uniqueHouses(partOneTeam, instructions));
+    var partTwoTeam = Arrays.asList(new Santa(), new Santa());
+    IO.println(uniqueHouses(partTwoTeam, instructions));
 }
