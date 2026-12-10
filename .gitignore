@@ -1,4 +1,5 @@
 /.vscode
 *.class
+a.out
 /advent-of-code/**/input.txt
 /advent-of-code/**/day*/README.md
