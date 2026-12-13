@@ -8,17 +8,19 @@ The length of the input line must be adequate; this solution doesn't support *ve
 
 void main() throws IOException {
     // Emoji test: 💻 ☕ 👍 🔥 🎉
-    Files.lines(Paths.get("LetterFrequency.java"))
-            .map("%s%n"::formatted)
-            .flatMapToInt(String::codePoints)
-            .boxed()
-            .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-            .entrySet()
-            .forEach(kv -> {
-                IO.print("%6d = ".formatted(kv.getValue()));
-                var codePoint = kv.getKey();
-                IO.println(Character.isISOControl(codePoint)
-                        ? "U+%04X".formatted(codePoint)
-                        : Character.toString(codePoint));
-            });
+    var path = Paths.get("LetterFrequency.java");
+    try (var lines = Files.lines(path)) {
+        lines.map("%s%n"::formatted)
+                .flatMapToInt(String::codePoints)
+                .boxed()
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .forEach(kv -> {
+                    IO.print("%6d = ".formatted(kv.getValue()));
+                    var codePoint = kv.getKey();
+                    IO.println(Character.isISOControl(codePoint)
+                            ? "U+%04X".formatted(codePoint)
+                            : Character.toString(codePoint));
+                });
+    }
 }
