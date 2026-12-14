@@ -7,7 +7,9 @@ The length of the input line must be adequate; this solution doesn't support *ve
 */
 
 void main() throws IOException {
-    // Emoji test: 💻 ☕ 👍 🔥 🎉
+    // Emoji test:
+    // - Basic Multilingual Plane (U+0000 - U+FFFF): ☕ ☝ ⛅ ⛵ ⚓
+    // - Supplementary Multilingual Plane (U+10000 - U+1FFFF): 💻 👍 🔥 🎉 🍿
     var path = Paths.get("LetterFrequency.java");
     try (var lines = Files.lines(path)) {
         lines.map("%s%n"::formatted)
