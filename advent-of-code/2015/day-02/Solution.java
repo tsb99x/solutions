@@ -4,28 +4,23 @@ time java -Xmx64m Solution.java < input.txt
 3737498
 
 ________________________________________________________
-Executed in  365.62 millis    fish           external
-   usr time    1.21 secs      0.00 micros    1.21 secs
-   sys time    0.09 secs    772.00 micros    0.09 secs
+Executed in  356.86 millis    fish           external
+   usr time    1.08 secs    605.00 micros    1.08 secs
+   sys time    0.08 secs      0.00 micros    0.08 secs
 */
 
-class Box {
+record Box(int l, int w, int h) {
 
-    static final Pattern PATTERN = Pattern.compile(
-            "^(\\d{1,3})x(\\d{1,3})x(\\d{1,3})$");
-
-    final int l;
-    final int w;
-    final int h;
+    static final Pattern PATTERN = Pattern.compile("^(\\d+)x(\\d+)x(\\d+)$");
 
     Box(String line) {
         var matcher = PATTERN.matcher(line);
         if (!matcher.find()) {
-            throw new IllegalArgumentException("Failed to parse line '" + line + "'!");
+            throw new IllegalArgumentException("Failed to parse line '%s'!".formatted(line));
         }
-        l = Integer.parseInt(matcher.group(1));
-        w = Integer.parseInt(matcher.group(2));
-        h = Integer.parseInt(matcher.group(3));
+        this(Integer.parseInt(matcher.group(1)),
+                Integer.parseInt(matcher.group(2)),
+                Integer.parseInt(matcher.group(3)));
     }
 
     int calcWrapping() {

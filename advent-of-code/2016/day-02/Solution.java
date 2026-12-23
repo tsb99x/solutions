@@ -4,9 +4,9 @@ time java -Xmx64m Solution.java < input.txt
 C1A88
 
 ________________________________________________________
-Executed in  359.84 millis    fish           external
-   usr time    1.20 secs    464.00 micros    1.20 secs
-   sys time    0.15 secs    211.00 micros    0.15 secs
+Executed in  358.55 millis    fish           external
+   usr time    1.13 secs      0.00 micros    1.13 secs
+   sys time    0.08 secs    588.00 micros    0.08 secs
 */
 
 record Vec2(int x, int y) {
@@ -23,22 +23,21 @@ record Vec2(int x, int y) {
 
 class Keypad {
 
-    static final Map<Integer, Vec2> MOVES = Map.of(
-            (int) 'U', new Vec2(0, -1),
-            (int) 'D', new Vec2(0, 1),
-            (int) 'L', new Vec2(-1, 0),
-            (int) 'R', new Vec2(1, 0));
-
     final String[][] buttons;
 
     Vec2 pos;
 
     Keypad(String[][] buttons) {
         this.buttons = buttons;
+        initPosAtButton("5");
+    }
+
+    void initPosAtButton(String button) {
         for (var i = 0; i < buttons.length; i++) {
             for (var j = 0; j < buttons[i].length; j++) {
-                if (buttons[i][j].equals("5")) {
+                if (buttons[i][j].equals(button)) {
                     pos = new Vec2(j, i);
+                    return;
                 }
             }
         }
@@ -49,8 +48,15 @@ class Keypad {
     }
 
     void move(int codepoint) {
-        var nextPos = pos.plus(MOVES.get(codepoint))
-                .clamp(0, buttons.length - 1, 0, buttons.length - 1);
+        var direction = switch (codepoint) {
+            case 'U' -> new Vec2(0, -1);
+            case 'D' -> new Vec2(0, 1);
+            case 'L' -> new Vec2(-1, 0);
+            case 'R' -> new Vec2(1, 0);
+            default -> throw new IllegalArgumentException();
+        };
+        var nextPos = pos.plus(direction)
+                .clamp(0, buttons.length - 1, 0, buttons[0].length - 1);
         if (!atButton(nextPos).equals("#")) {
             pos = nextPos;
         }

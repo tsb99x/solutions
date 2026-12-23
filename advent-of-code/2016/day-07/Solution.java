@@ -64,8 +64,7 @@ void main() {
                         (abbaOutsideOfBrackets && !abbaInsideBrackets) ? 1 : 0,
                         (hasExpectedBABs) ? 1 : 0);
             })
-            .reduce(Counts::sum)
-            .orElseThrow();
+            .reduce(new Counts(0, 0), Counts::sum);
     IO.println(result.tls);
     IO.println(result.ssl);
 }

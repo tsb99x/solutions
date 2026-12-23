@@ -4,26 +4,26 @@ time java -Xmx64m Solution.java < input.txt
 1783
 
 ________________________________________________________
-Executed in  328.56 millis    fish           external
-   usr time    1.03 secs    584.00 micros    1.03 secs
-   sys time    0.08 secs    143.00 micros    0.08 secs
+Executed in  324.83 millis    fish           external
+   usr time  997.18 millis  417.00 micros  996.76 millis
+   sys time   74.99 millis  139.00 micros   74.86 millis
 */
 
 class Santa {
 
     int floor = 0;
     int step = 0;
-    Integer stepToBasement = null;
+    int stepToBasement = -1;
 
     void move(int instruction) {
         step++;
-        switch (instruction) {
-            case '(' -> floor++;
-            case ')' -> floor--;
-            default -> {
-                /* NOOP */ }
-        }
-        if (floor < 0 && stepToBasement == null) {
+        floor += switch (instruction) {
+            case '(' -> 1;
+            case ')' -> -1;
+            default -> throw new IllegalArgumentException("Unknown instruction '%s'!"
+                    .formatted(instruction));
+        };
+        if (floor < 0 && stepToBasement == -1) {
             stepToBasement = step;
         }
     }

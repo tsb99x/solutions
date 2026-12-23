@@ -4,9 +4,9 @@ time java -Xmx64m Solution.java < input.txt
 267
 
 ________________________________________________________
-Executed in  424.76 millis    fish           external
-   usr time    1.53 secs      0.00 micros    1.53 secs
-   sys time    0.09 secs    563.00 micros    0.09 secs
+Executed in  420.11 millis    fish           external
+   usr time    1.38 secs    453.00 micros    1.38 secs
+   sys time    0.12 secs    104.00 micros    0.12 secs
 */
 
 record RoomInfo(String encryptedName, int sectorId, String checksum) {
@@ -23,8 +23,8 @@ record RoomInfo(String encryptedName, int sectorId, String checksum) {
     }
 
     boolean isRealRoom() {
-        var codepointFrequency = encryptedName.replace("-", "")
-                .codePoints()
+        var codepointFrequency = encryptedName.codePoints()
+                .filter(c -> c != '-')
                 .mapToObj(Character::toString)
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
         var result = codepointFrequency.entrySet()
@@ -32,7 +32,7 @@ record RoomInfo(String encryptedName, int sectorId, String checksum) {
                 .sorted(Comparator.comparing(Map.Entry<String, Long>::getValue).reversed()
                         .thenComparing(Map.Entry::getKey))
                 .map(Map.Entry::getKey)
-                .limit(5)
+                .limit(checksum.length())
                 .collect(Collectors.joining());
         return result.equals(checksum);
     }

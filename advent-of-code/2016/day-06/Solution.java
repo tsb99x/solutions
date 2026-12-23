@@ -1,12 +1,12 @@
 /*
-time java Solution.java < input.txt
+time java -Xmx64m Solution.java < input.txt
 agmwzecr
 owlaxqvq
 
 ________________________________________________________
-Executed in  297.32 millis    fish           external
-   usr time  923.88 millis  476.00 micros  923.41 millis
-   sys time   59.83 millis  128.00 micros   59.70 millis
+Executed in  301.93 millis    fish           external
+   usr time  929.50 millis  780.00 micros  928.72 millis
+   sys time   71.10 millis    0.00 micros   71.10 millis
 */
 
 // FIXME : This is an alternative style to streams...

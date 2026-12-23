@@ -12,14 +12,14 @@ Executed in  848.02 millis    fish           external
 MessageDigest getMD5() {
     try {
         return MessageDigest.getInstance("MD5");
-    } catch (Exception ex) {
+    } catch (NoSuchAlgorithmException ex) {
         throw new IllegalStateException("Failed to find MD5 algorithm!", ex);
     }
 }
 
 int findMD5WithPrefix(String prefix, String target) {
     var md5 = getMD5();
-    for (int i = 0; i < Integer.MAX_VALUE; i++) {
+    for (var i = 0; i < Integer.MAX_VALUE; i++) {
         md5.reset();
         var str = prefix + i;
         var bytes = md5.digest(str.getBytes());
@@ -28,7 +28,7 @@ int findMD5WithPrefix(String prefix, String target) {
             return i;
         }
     }
-    throw new IllegalArgumentException("Failed to find MD5 with prefix of '" + target + "'!");
+    throw new IllegalArgumentException("Failed to find MD5 with prefix of '%s'!".formatted(target));
 }
 
 void main() {

@@ -4,9 +4,9 @@ time java -Xmx64m Solution.java < input.txt
 159
 
 ________________________________________________________
-Executed in  334.42 millis    fish           external
-   usr time    1.11 secs    510.00 micros    1.11 secs
-   sys time    0.08 secs    212.00 micros    0.08 secs
+Executed in  349.06 millis    fish           external
+   usr time    1.13 secs    349.00 micros    1.13 secs
+   sys time    0.05 secs    249.00 micros    0.05 secs
 */
 
 record Vec2(
@@ -25,9 +25,10 @@ record Vec2(
         return new Vec2(-y, x);
     }
 
-    int manhattanDistanceTo(Vec2 other) {
-        return Math.abs(x - other.x) + Math.abs(y - other.y);
+    int manhattanDistanceToOrigin() {
+        return Math.abs(x) + Math.abs(y);
     }
+
 }
 
 void main() {
@@ -36,7 +37,7 @@ void main() {
     var position = new Vec2(0, 0);
     var direction = new Vec2(0, 1);
     var matcher = regex.matcher(input);
-    var visited = new HashSet<Vec2>();
+    var visited = new HashSet<>(Set.of(position));
     Vec2 visitedTwice = null;
     while (matcher.find()) {
         direction = switch (matcher.group(1)) {
@@ -47,12 +48,11 @@ void main() {
         var steps = Integer.parseInt(matcher.group(2));
         for (var i = 0; i < steps; i++) {
             position = position.plus(direction);
-            if (visited.contains(position) && visitedTwice == null) {
+            if (!visited.add(position) && visitedTwice == null) {
                 visitedTwice = position;
             }
-            visited.add(position);
         }
     }
-    IO.println(new Vec2(0, 0).manhattanDistanceTo(position));
-    IO.println(new Vec2(0, 0).manhattanDistanceTo(visitedTwice));
+    IO.println(position.manhattanDistanceToOrigin());
+    IO.println(visitedTwice.manhattanDistanceToOrigin());
 }
